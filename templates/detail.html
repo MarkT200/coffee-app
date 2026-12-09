@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ coffee.name }}{% endblock %}
+{% block content %}
+<article class="detail">
+  <div class="pic big">
+    {% if coffee.image %}<img src="{{ coffee.image }}" alt="{{ coffee.name }}" onerror="this.remove()">{% endif %}
+  </div>
+  <div>
+    <h1>{{ coffee.name }}</h1>
+    <p class="meta">{{ coffee.origin }}, обжарка: {{ coffee.roast|lower }}</p>
+    <p class="price">{{ coffee.price }} ₽</p>
+    <p>{{ coffee.description or "Описание пока не добавлено." }}</p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('edit', coffee_id=coffee.id) }}">Изменить</a>
+      <form action="{{ url_for('delete', coffee_id=coffee.id) }}" method="post"
+            onsubmit="return confirm('Удалить «{{ coffee.name }}»?')">
+        <button class="btn ghost danger" type="submit">Удалить</button>
+      </form>
+      <a class="link" href="{{ url_for('index') }}">Назад к меню</a>
+    </div>
+  </div>
+</article>
+{% endblock %}

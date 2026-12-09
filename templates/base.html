@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Зерно и крема{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="{{ url_for('index') }}">Зерно и крема</a>
+    <form class="search" action="{{ url_for('index') }}" method="get" role="search">
+      <input type="search" name="q" value="{{ q or '' }}" placeholder="Поиск по названию" aria-label="Поиск по названию">
+      <button type="submit">Найти</button>
+    </form>
+    <a class="btn" href="{{ url_for('add') }}">Добавить кофе</a>
+  </header>
+
+  {% block hero %}{% endblock %}
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>Фото: Unsplash · Учебный проект на Flask</footer>
+</body>
+</html>

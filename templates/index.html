@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Меню кофейни</h1>
+    <p>Эспрессо, фильтр и свежеобжаренные зёрна. Ищите по названию, добавляйте и правьте позиции.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+{% if q %}
+  <p class="found">По запросу «{{ q }}» найдено: {{ coffees|length }}. <a href="{{ url_for('index') }}">Сбросить поиск</a></p>
+{% endif %}
+
+{% if coffees %}
+<div class="grid">
+  {% for c in coffees %}
+  <article class="card">
+    <a href="{{ url_for('detail', coffee_id=c.id) }}" class="pic">
+      {% if c.image %}<img src="{{ c.image }}" alt="{{ c.name }}" loading="lazy" onerror="this.remove()">{% endif %}
+    </a>
+    <div class="body">
+      <h2><a href="{{ url_for('detail', coffee_id=c.id) }}">{{ c.name }}</a></h2>
+      <p class="meta">{{ c.origin }}, обжарка: {{ c.roast|lower }}</p>
+      <p class="price">{{ c.price }} ₽</p>
+      <div class="actions">
+        <a class="link" href="{{ url_for('edit', coffee_id=c.id) }}">Изменить</a>
+        <form action="{{ url_for('delete', coffee_id=c.id) }}" method="post"
+              onsubmit="return confirm('Удалить «{{ c.name }}»?')">
+          <button class="link danger" type="submit">Удалить</button>
+        </form>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+  <div class="empty">
+    <h2>Ничего не найдено</h2>
+    <p>Попробуйте другое название или <a href="{{ url_for('add') }}">добавьте новую позицию</a>.</p>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Изменить «{{ coffee.name }}»{% endblock %}
+{% block content %}
+<section class="form-box">
+  <h1>Изменить позицию</h1>
+  <form method="post">
+    <label>Название
+      <input name="name" value="{{ form.get('name', '') }}" required autofocus>
+    </label>
+    <label>Страна происхождения
+      <input name="origin" value="{{ form.get('origin', '') }}">
+    </label>
+    <div class="row">
+      <label>Обжарка
+        <select name="roast">
+          {% for r in roasts %}<option {{ 'selected' if form.get('roast') == r }}>{{ r }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Цена, ₽
+        <input type="number" name="price" min="0" value="{{ form.get('price', '') }}" required>
+      </label>
+    </div>
+    <label>Ссылка на изображение
+      <input type="url" name="image" value="{{ form.get('image', '') }}" placeholder="https://images.unsplash.com/...">
+    </label>
+    <label>Описание
+      <textarea name="description" rows="4">{{ form.get('description', '') }}</textarea>
+    </label>
+    <div class="actions">
+      <button class="btn" type="submit">Сохранить изменения</button>
+      <a class="link" href="{{ url_for("detail", coffee_id=coffee.id) }}">Отмена</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
